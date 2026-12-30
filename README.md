@@ -1,98 +1,88 @@
-# 💡 Customer Churn Prediction System
+<div align="center">
 
-## 📌 Project Overview
+# 💡 RetainIQ
 
-This project predicts whether a customer is likely to churn (leave the service) using machine learning techniques. It helps businesses identify at-risk customers and take preventive actions.
+**Customer churn prediction with explanations and campaign value**
 
----
+### [🚀 Open the live app](https://customer-churn-project-aiml.streamlit.app)
 
-## 🚀 Live Demo
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
-👉 https://customer-churn-project-aiml.streamlit.app
+<img src="retainiq-preview.png" alt="RetainIQ overview of churn rates" width="800">
 
----
-
-## 🧠 Problem Statement
-
-Customer churn is a major issue for businesses. The goal of this project is to build a machine learning model that can predict whether a customer will churn based on their data.
-
----
-
-## ⚙️ Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Streamlit
+</div>
 
 ---
 
-## 🔍 Approach
+## Features
 
-### 1. Data Preprocessing
+| Feature | Description |
+|---|---|
+| Overview | Churn by contract, internet service, payment method and tenure |
+| Predict | Risk score, the reasons behind it and changes that might lower it |
+| At-risk list | Customers ranked by expected revenue at risk, plus CSV upload |
+| Campaign value | Net value of a retention offer under your own assumptions |
+| Model | Threshold, confusion matrix, ROC curve and model comparison |
 
-* Handled missing values
-* Converted categorical variables using encoding
-* Feature selection
+## Method
 
-### 2. Model Building
+```mermaid
+flowchart LR
+    A[Telco data] --> B[Clean, drop ID]
+    B --> C[Scale and one-hot encode]
+    C --> D[Logistic Regression]
+    D --> E[Threshold from cross-validation]
+    E --> F[Scores, reasons and value]
+```
 
-* Logistic Regression
-* Random Forest
+## Results (held-out test set, 1,409 customers)
 
-### 3. Model Evaluation
+| Metric | Value |
+|---|---:|
+| ROC-AUC | 0.839 |
+| Recall | 71% |
+| Precision | 54% |
+| Decision threshold | 0.33 |
 
-* Accuracy
-* Precision
-* Recall
-* F1-score
+Logistic Regression, Random Forest and Gradient Boosting score within 0.01 ROC-AUC of each other in 5-fold cross-validation. Logistic Regression is used because each prediction can be explained.
 
-👉 Logistic Regression performed better for churn prediction due to higher recall.
+## Improvements over the first version
 
----
+- Removed `customerID` from the inputs (it made up 7,031 of 7,061 columns).
+- One pipeline for preprocessing and prediction, so the app and training cannot drift apart.
+- All service and payment fields are collected. The first app filled the missing ones with zeros.
 
-## 📊 Key Insights
-
-* Customers with high monthly charges are more likely to churn
-* Contract type significantly impacts churn behavior
-* Recall is more important than accuracy in churn prediction
-
----
-
-## 🌐 Streamlit App Features
-
-* User-friendly interface
-* Real-time prediction
-* Displays prediction confidence
-* Business interpretation of results
-
----
-
-## 📁 Project Structure
-
-* app.py
-* churn_model.pkl
-* model_columns.pkl
-* requirements.txt
-
----
-
-## 🚀 How to Run Locally
+## Run locally
 
 ```bash
+git clone https://github.com/Ojas4git/customer-churn-project.git
+cd customer-churn-project
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
----
+## Project structure
 
-## 🎯 Future Improvements
+```text
+├── .streamlit/config.toml
+├── app.py
+├── churn.py
+├── customer_churn.ipynb
+├── WA_Fn-UseC_-Telco-Customer-Churn.csv
+├── requirements.txt
+└── README.md
+```
 
-* Add more features for better prediction
-* Improve UI/UX
-* Deploy using cloud platforms
+## Limitations
 
----
+- A sample dataset from a single point in time.
+- The model finds associations, not causes.
+- Campaign value depends on assumed offer cost and success rate.
 
+## Author
 
+**Ojas Savkar**
+[GitHub](https://github.com/Ojas4git)
